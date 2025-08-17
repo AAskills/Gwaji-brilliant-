@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Brilliant Footsteps Intnl Sokoto</title>
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #f8f8fb;
+            color: #222;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* ---------- Header (from News page) ---------- */
+        header {
+            background: linear-gradient(90deg, #0B3D91, #d32f2f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .hamburger-wrap {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001; /* Ensure hamburger is on top */
+        }
+        #menu-toggle { display: none; }
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        #menu-toggle:checked + label .line1 { transform: translateY(11px) rotate(45deg); }
+        #menu-toggle:checked + label .line2 { opacity: 0; }
+        #menu-toggle:checked + label .line3 { transform: translateY(-11px) rotate(-45deg); }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: #0B3D91;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            padding-top: 80px;
+            z-index: 1000;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+        .nav-menu a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-menu a:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        .nav-menu.active {
+            right: 0;
+        }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Main Content */
+        .block {
+            margin: 34px auto;
+            padding: 0;
+            max-width: 700px;
+            text-align: center;
+        }
+        .block img, .block video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+        .caption {
+            margin: 8px 0 0 0;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+        }
+        .desc {
+            margin: 8px 0 0 0;
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
+            text-align: center;
+            letter-spacing: .2px;
+        }
+        .btn-apply {
+            display: block;
+            width: fit-content;
+            margin: 14px auto 0 auto;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #d32f2f;
+            transition: transform .25s ease, background .25s ease;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-apply:hover {
+            transform: scale(1.05);
+            background: #FFC107;
+            color: #0B3D91;
+        }
+        .social {
+            margin: 46px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        .social img:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        footer {
+            max-width: 1200px;
+            margin: 18px auto 0 auto;
+            padding: 16px 0 26px 0;
+            border-top: 1px solid #e9e9ee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+        .dev { font-weight: 700; color: #333; display: flex; justify-content: center; align-items: center; }
+        .dev img { vertical-align: middle; margin-right: 10px; width: 40px; height: 40px; border-radius: 50%; }
+        @media (min-width: 700px) {
+            .page {
+                padding: 0 30px;
+            }
+            .block {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Brilliant Footsteps Int'l Sokoto</h1>
+            <p>We are here to help with any questions, inquiries, or support you need.</p>
+            <div class="hamburger-wrap">
+                <input type="checkbox" id="menu-toggle" />
+                <label for="menu-toggle" class="hamburger">
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                </label>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="school.html">School</a>
+                <a href="student.html">Student</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="course.html">Course</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="news.html">News</a>
+            </nav>
+            <label for="menu-toggle" class="backdrop" aria-hidden="true"></label>
+        </header>
+
+        <article class="block">
+            <img src="contact1.jpg" alt="School front desk ready to assist visitors" />
+            <div class="caption">General Inquiries</div>
+            <p class="desc">
+                Our reception team is available to provide quick answers to your questions about admissions, school programs, schedules, and events. We value prompt communication and ensure that every visitor—online or in person—feels welcomed and informed.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Get in Touch</a>
+        </article>
+
+        <article class="block">
+            <img src="contact2.jpg" alt="School communication center handling calls and emails" />
+            <div class="caption">Phone & Email Support</div>
+            <p class="desc">
+                You can reach us by phone for urgent matters or email for detailed inquiries. Our contact team responds within 24 hours to ensure no question goes unanswered. Clear and polite communication is our standard.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Call or Email Us</a>
+        </article>
+
+        <article class="block">
+            <img src="contact3.jpg" alt="Admissions office assisting parents" />
+            <div class="caption">Admissions Assistance</div>
+            <p class="desc">
+                For families interested in enrolling, our admissions office offers guidance from application to orientation. We provide detailed information about tuition, scholarships, entry requirements, and important deadlines.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Ask About Enrollment</a>
+        </article>
+
+        <article class="block">
+            <img src="contact4.jpg" alt="Parents speaking with school staff" />
+            <div class="caption">Parent Communication</div>
+            <p class="desc">
+                We keep parents updated with announcements, progress reports, and upcoming events through newsletters, messages, and parent meetings. Our goal is to build strong, ongoing connections between home and school.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Stay Updated</a>
+        </article>
+
+        <article class="block">
+            <img src="contact5.jpg" alt="School office assisting with document requests" />
+            <div class="caption">Document Requests</div>
+            <p class="desc">
+                Need transcripts, certificates, or official letters? Our administration office processes these requests efficiently while maintaining the highest level of confidentiality and professionalism.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Request a Document</a>
+        </article>
+
+        <article class="block">
+            <img src="contact6.jpg" alt="School representative giving a tour" />
+            <div class="caption">Visit Our Campus</div>
+            <p class="desc">
+                We welcome visitors to experience our campus firsthand. Book a guided tour to see our classrooms, labs, sports facilities, and meet staff members. A personal visit gives you a true sense of our school environment.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Book a Visit</a>
+        </article>
+
+        <article class="block">
+            <img src="contact7.jpg" alt="Student help desk offering support" />
+            <div class="caption">Student Support</div>
+            <p class="desc">
+                Current students can reach our help desk for guidance on academic resources, activity registration, or technical support for online learning tools. We respond quickly to ensure uninterrupted learning.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Get Student Help</a>
+                 
+        </article>
+<article class="block">
+    <video controls poster="cover1.jpg">
+        <source src="video1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="caption">Video 1 — School Highlights</div>
+    <p class="desc">
+        Watch this engaging video to see our school in action, featuring highlights from our latest academic achievements, vibrant extracurricular activities, and special events that make our learning environment truly exceptional.
+    </p>
+    <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+</article>
+
+        <article class="block">
+                <div class="caption">filled the application form</div>
+    <div class="desc">
+        <p style="text-align: center; margin-bottom: 15px;">
+            filled the application to send us message we will contact you soon 
+        </p>
+        <form id="whatsappForm" style="width: 100%; padding: 0 15px;">
+            <input type="text" id="fullName" placeholder="full name" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+            <input type="text" id="emailAddress" placeholder="email address" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+            <input type="text" id="phoneNumber" placeholder="phone number" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+            <textarea id="messageText" placeholder="your message" rows="4" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;"></textarea>
+            <button type="submit" class="btn-apply" style="width: 100%;">send whartapp message</button>
+        </form>
+    </div>
+</div>
+            <video controls poster="cover2.jpg">
+                <source src="video2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="caption">STUDENT ACTIVITIES </div>
+            <p class="desc">
+                Explore more about our student life through this video.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <div class="social">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank" rel="noopener noreferrer">
+                <img src="ficon.jpg" alt="Facebook" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="xicon.jpg" alt="X (Twitter)" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="iicon.jpg" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/2349066851341" target="_blank" rel="noopener noreferrer">
+                <img src="wicon.jpg" alt="WhatsApp" />
+            </a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank" rel="noopener noreferrer">
+                <img src="yicon.jpg" alt="YouTube" />
+            </a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank" rel="noopener noreferrer">
+                <img src="ticon.jpg" alt="TikTok" />
+            </a>
+        </div>
+
+        <footer>
+            <div class="dev"><img src="developer.jpg" alt="Ayuba Digital Skills"> Developer: Ayuba Digital Skills | Phone: 09066851341</div>
+            <p>© 2025 Brilliant Success Sokoto. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    const backdrop = document.querySelector('.backdrop');
+    
+    // Aiki don kunna da kashe menu
+    function toggleMenu() {
+        if (menuToggle.checked) {
+            navMenu.classList.add('active');
+            backdrop.style.opacity = '1';
+            backdrop.style.pointerEvents = 'auto';
+        } else {
+            navMenu.classList.remove('active');
+            backdrop.style.opacity = '0';
+            backdrop.style.pointerEvents = 'none';
+        }
+    }
+
+    // Aiki don rufe menu idan an danna wani wuri a jikin shafin
+    function closeMenu() {
+        menuToggle.checked = false;
+        toggleMenu();
+    }
+
+    menuToggle.addEventListener('change', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    // Rufe menu idan an danna wani link a cikin menu
+    const menuLinks = navMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            const backdrop = document.querySelector('.backdrop');
+            const whatsappForm = document.getElementById('whatsappForm');
+
+            function toggleMenu() {
+                if (menuToggle.checked) {
+                    navMenu.classList.add('active');
+                    backdrop.style.opacity = '1';
+                    backdrop.style.pointerEvents = 'auto';
+                } else {
+                    navMenu.classList.remove('active');
+                    backdrop.style.opacity = '0';
+                    backdrop.style.pointerEvents = 'none';
+                }
+            }
+
+            function closeMenu() {
+                menuToggle.checked = false;
+                toggleMenu();
+            }
+
+            menuToggle.addEventListener('change', toggleMenu);
+            backdrop.addEventListener('click', closeMenu);
+
+            const menuLinks = navMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            if (whatsappForm) {
+                whatsappForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    const fullName = document.getElementById('fullName').value;
+                    const emailAddress = document.getElementById('emailAddress').value;
+                    const phoneNumber = document.getElementById('phoneNumber').value;
+                    const messageText = document.getElementById('messageText').value;
+                    
+                    const whatsappNumber = '2349066851341'; // Anan zaka saka lambar WhatsApp dinka
+
+                    const message = `Sako Daga Yanar Gizo:\n\nSuna: ${fullName}\nEmail: ${emailAddress}\nLambar Waya: ${phoneNumber}\n\nSaqo:\n${messageText}`;
+
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                    window.open(whatsappUrl, '_blank');
+                });
+            }
+        });
+
+
+           </script>
+
+</body>
+</html>

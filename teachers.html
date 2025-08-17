@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers | Brilliant Footsteps Intnl Sokoto</title>
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #f8f8fb;
+            color: #222;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* ---------- Header (from News page) ---------- */
+        header {
+            background: linear-gradient(90deg, #0B3D91, #d32f2f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .hamburger-wrap {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001; /* Ensure hamburger is on top */
+        }
+        #menu-toggle { display: none; }
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        #menu-toggle:checked + label .line1 { transform: translateY(11px) rotate(45deg); }
+        #menu-toggle:checked + label .line2 { opacity: 0; }
+        #menu-toggle:checked + label .line3 { transform: translateY(-11px) rotate(-45deg); }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: #0B3D91;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            padding-top: 80px;
+            z-index: 1000;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+        .nav-menu a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-menu a:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        .nav-menu.active {
+            right: 0;
+        }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Main Content */
+        .block {
+            margin: 34px auto;
+            padding: 0;
+        }
+        .block img, .block video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+        .caption {
+            margin: 8px 0 0 0;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+        }
+        .desc {
+            margin: 8px 0 0 0;
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
+            text-align: center;
+            letter-spacing: .2px;
+        }
+        .btn-apply {
+            display: block;
+            width: fit-content;
+            margin: 14px auto 0 auto;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #d32f2f;
+            transition: transform .25s ease, background .25s ease;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-apply:hover {
+            transform: scale(1.05);
+            background: #FFC107;
+            color: #0B3D91;
+        }
+        .social {
+            margin: 46px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        .social img:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        footer {
+            max-width: 1200px;
+            margin: 18px auto 0 auto;
+            padding: 16px 0 26px 0;
+            border-top: 1px solid #e9e9ee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+        .dev { font-weight: 700; color: #333; display: flex; justify-content: center; align-items: center; }
+        .dev img { vertical-align: middle; margin-right: 10px; width: 40px; height: 40px; border-radius: 50%; }
+        @media (min-width: 700px) {
+            .page {
+                padding: 0 30px;
+            }
+            .block {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Brilliant Footsteps Int'l Sokoto</h1>
+            <p>Welcome to Teachers Section</p>
+            <div class="hamburger-wrap">
+                <input type="checkbox" id="menu-toggle" />
+                <label for="menu-toggle" class="hamburger">
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                </label>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="school.html">School</a>
+                <a href="student.html">Student</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="course.html">Course</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="news.html">News</a>
+            </nav>
+            <label for="menu-toggle" class="backdrop" aria-hidden="true"></label>
+        </header>
+
+        <article class="block">
+            <img src="teachers2.jpg" alt="Teacher facilitating an engaging classroom discussion" />
+            <div class="caption"> Engaging Classroom Mentor</div>
+            <p class="desc">
+                Our faculty believe learning starts with curiosity. This mentor guides students through discussions that connect theory to real life, using scenarios and problem-solving drills that build confidence in speaking, listening, and collaboration. With structured routines and clear objectives, students always know what success looks like—and how to reach it.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers3.jpg" alt="Teacher leading STEM project-based learning" />
+            <div class="caption">STEM & Project-Based Learning</div>
+            <p class="desc">
+                Hands-on projects drive deep understanding. From simple circuits to data-driven experiments, this teacher blends creativity with scientific method. Learners document their process, present results, and iterate—practices that mirror modern workplaces and prepare them for competitions, scholarships, and higher studies.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers4.jpg" alt="Teacher offering one-on-one academic support" />
+            <div class="caption"> Personalized Guidance</div>
+            <p class="desc">
+                Every learner is unique. Through diagnostics, goal-setting, and one-on-one coaching, this educator tailors instruction to close gaps and extend strengths. Parents receive clear progress updates, while students get actionable feedback they can use immediately to improve results across subjects.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers5.jpg" alt="Teacher coordinating extracurricular clubs and teams" />
+            <div class="caption"> Clubs, Sports & Character</div>
+            <p class="desc">
+                Beyond the classroom, growth accelerates. From debate and coding clubs to athletics and arts, this teacher cultivates leadership, resilience, and teamwork. Students learn to set goals, manage time, and support their peers—skills that matter for life, not just exams.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+        
+        <article class="block">
+            <video controls poster="cover1.jpg">
+                <source src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="caption">SCHOOL HEIGHTLITS </div>
+            <p class="desc">
+                Watch our school in action with this engaging video.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <video controls poster="cover2.jpg">
+                <source src="video2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="caption">STUDENT ACTIVITIES </div>
+            <p class="desc">
+                Explore more about our student life through this video.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers6.jpg" alt="Teacher integrating technology in a smart classroom" />
+            <div class="caption"> Smart Classroom Innovator</div>
+            <p class="desc">
+                Technology is a tool for understanding. With interactive boards, simulations, and curated online resources, lessons become immersive and accessible. Students practice digital citizenship while mastering research, presentation, and collaboration using modern platforms.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers7.jpg" alt="Teacher guiding reading and literacy activities" />
+            <div class="caption"> Literacy & Critical Thinking</div>
+            <p class="desc">
+                Strong reading builds strong thinkers. Through guided reading, vocabulary maps, and analytical writing, this teacher helps learners decode complex texts and express ideas clearly. Results show up in exams—and in everyday decision-making.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="teachers8.jpg" alt="Teacher celebrating student achievements" />
+            <div class="caption"> Celebrating Achievement</div>
+            <p class="desc">
+                Recognition fuels motivation. By celebrating milestones—big and small—this teacher builds a culture of effort, excellence, and mutual respect. Students learn to reflect, set new goals, and take ownership of their learning journey.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <div class="social">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank" rel="noopener noreferrer">
+                <img src="ficon.jpg" alt="Facebook" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="xicon.jpg" alt="X (Twitter)" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="iicon.jpg" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/2349066851341" target="_blank" rel="noopener noreferrer">
+                <img src="wicon.jpg" alt="WhatsApp" />
+            </a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank" rel="noopener noreferrer">
+                <img src="yicon.jpg" alt="YouTube" />
+            </a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank" rel="noopener noreferrer">
+                <img src="ticon.jpg" alt="TikTok" />
+            </a>
+        </div>
+
+        <footer>
+            <div class="dev"><img src="developer.jpg" alt="Ayuba Digital Skills"> Developer: Ayuba Digital Skills | Phone: 09066851341</div>
+            <p>© 2025 Brilliant Success Sokoto. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+         document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    const backdrop = document.querySelector('.backdrop');
+    
+    // Aiki don kunna da kashe menu
+    function toggleMenu() {
+        if (menuToggle.checked) {
+            navMenu.classList.add('active');
+            backdrop.style.opacity = '1';
+            backdrop.style.pointerEvents = 'auto';
+        } else {
+            navMenu.classList.remove('active');
+            backdrop.style.opacity = '0';
+            backdrop.style.pointerEvents = 'none';
+        }
+    }
+
+    // Aiki don rufe menu idan an danna wani wuri a jikin shafin
+    function closeMenu() {
+        menuToggle.checked = false;
+        toggleMenu();
+    }
+
+    menuToggle.addEventListener('change', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    // Rufe menu idan an danna wani link a cikin menu
+    const menuLinks = navMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+   </script>
+</body>
+</html>

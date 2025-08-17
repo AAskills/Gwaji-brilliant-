@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Brilliant Footsteps Intnl Sokoto</title>
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #f8f8fb;
+            color: #222;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* ---------- Header ---------- */
+        header {
+            background: linear-gradient(90deg, #0B3D91, #d32f2f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .hamburger-wrap {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+        }
+        #menu-toggle { display: none; }
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        #menu-toggle:checked + label .line1 { transform: translateY(11px) rotate(45deg); }
+        #menu-toggle:checked + label .line2 { opacity: 0; }
+        #menu-toggle:checked + label .line3 { transform: translateY(-11px) rotate(-45deg); }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: #0B3D91;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            padding-top: 80px;
+            z-index: 1000;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+        .nav-menu a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-menu a:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        .nav-menu.active {
+            right: 0;
+        }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Main Content */
+        .block-section {
+            padding: 20px 0;
+            display: grid;
+            gap: 20px;
+        }
+        .block {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .block img, .block video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+        .caption {
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+            margin: 15px 0 0 0;
+        }
+        .desc {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
+            padding: 10px 15px;
+            letter-spacing: .2px;
+            text-align: center;
+        }
+        .about-text {
+            text-align: left;
+            padding: 20px;
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .about-text h2 {
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+            font-size: 24px;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .btn-apply {
+            display: inline-block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #d32f2f;
+            transition: transform .25s ease, background .25s ease;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-apply:hover {
+            transform: scale(1.05);
+            background: #FFC107;
+            color: #0B3D91;
+        }
+        .social {
+            margin: 46px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        .social img:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        footer {
+            max-width: 1200px;
+            margin: 18px auto 0 auto;
+            padding: 16px 0 26px 0;
+            border-top: 1px solid #e9e9ee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+        .dev { font-weight: 700; color: #333; display: flex; justify-content: center; align-items: center; }
+        .dev img { vertical-align: middle; margin-right: 10px; width: 40px; height: 40px; border-radius: 50%; }
+        @media (min-width: 700px) {
+            .page {
+                padding: 0 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>About Us</h1>
+            <p>Our journey to academic excellence and nurturing future leaders</p>
+            <div class="hamburger-wrap">
+                <input type="checkbox" id="menu-toggle" />
+                <label for="menu-toggle" class="hamburger">
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                </label>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="school.html">School</a>
+                <a href="student.html">Student</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="course.html">Course</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="news.html">News</a>
+            </nav>
+            <label for="menu-toggle" class="backdrop" aria-hidden="true"></label>
+        </header>
+
+        <article class="block">
+            <img src="about.jpg" alt="A professional view of the school building" />
+            <div class="caption">Our Journey: A Story of Excellence</div>
+            <div class="about-text">
+                <p>Brilliant Footsteps International School was founded on the 10th of September, 2010, by a team of visionary educators dedicated to providing a world-class learning experience in Sokoto State. Since our inception, we have been guided by the principle that every child deserves a foundation built on academic excellence, moral integrity, and global citizenship. Our founder, Malam Ahmad Abubakar, envisioned a school where students would not only excel in their studies but also grow into disciplined and innovative individuals who are ready to make a positive impact on society.</p>
+                <h2>Our Mission & Vision</h2>
+                <p><strong>Our Vision:</strong> To be a leading educational institution in Nigeria, recognized for academic brilliance, character development, and a commitment to nurturing well-rounded future leaders. We strive to create an environment where every student is empowered to achieve their full potential.</p>
+                <p><strong>Our Mission:</strong> To provide a holistic education that combines a rigorous academic curriculum with strong moral and ethical values. We are committed to fostering a love for learning, critical thinking, and social responsibility in a safe and supportive community.</p>
+                <h2>Academic Excellence & Our Curriculum</h2>
+                <p>Our curriculum is a blend of the Nigerian educational system and international best practices. We offer a wide range of courses, from the arts and sciences to vocational and technical skills, ensuring that every student finds their passion. Our academic year is divided into three terms, with a clear **academic timetable** for each class to ensure consistency and a focus on learning goals. We also provide **short break programs** during school holidays to keep students engaged in educational and recreational activities.</p>
+                <h2>Our Dedicated Staff</h2>
+                <p>We are incredibly proud of our team of highly qualified and passionate teachers. Our educators are experts in their fields, committed to providing personalized attention and support to every student. They serve as mentors, guides, and role models, inspiring students to pursue knowledge with curiosity and dedication. We believe that the quality of our teachers is the cornerstone of our school's success.</p>
+                <h2>School Life, Fees & Higher Education</h2>
+                <p>Our school offers a vibrant and enriching school life. We have various clubs and societies, from debate and science clubs to sports teams, which help students develop their talents and leadership skills. Regarding **school fees**, we maintain an affordable and transparent fee structure, with payment plans available for families. We also provide a seamless transition to **higher institutions**, with dedicated counselors who guide our students through the application process for universities both in Nigeria and abroad.</p>
+                <h2>Our Achievements</h2>
+                <p>We have a track record of success, with our students consistently achieving top results in national examinations. Our students have also won numerous awards in competitions, including science fairs, literary events, and athletic championships. These achievements are a testament to our commitment to excellence and the hard work of our students and staff.</p>
+            </div>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Join Us Now!</a>
+        </article>
+
+        <article class="block">
+            <img src="school4.jpg" alt="Students in a school library" />
+            <div class="caption">Learning with the best teachers and a well-equipped library</div>
+            <p class="desc">
+                Our classrooms are designed to be dynamic learning spaces where students can engage in collaborative and interactive activities. We prioritize a hands-on approach to education, encouraging students to ask questions, explore new ideas, and apply their knowledge in practical ways.
+            </p>
+        </article>
+
+        <article class="block">
+            <img src="school5.jpg" alt="School students participating in a debate competition" />
+            <div class="caption">Students excelling in extracurricular activities</div>
+            <p class="desc">
+                Beyond academics, our school life is rich with a variety of clubs and activities. From debate and public speaking to sports and arts, we provide a platform for students to discover their passions, develop leadership skills, and build confidence that will serve them for a lifetime.
+            </p>
+        </article>
+
+        <article class="block">
+            <video controls poster="cover1.jpg">
+                <source src="Video1.mp4" type="video/mp4" />
+            </video>
+            <div class="caption">School Highlights</div>
+            <p class="desc">
+                Watch this engaging video to see our school in action. This video highlights our students' academic successes, vibrant extracurricular activities, and the inspiring community spirit that makes Brilliant Footsteps International a unique place to learn and grow.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Watch Now</a>
+        </article>
+        
+        <article class="block">
+            <video controls poster="cover2.jpg">
+                <source src="Video2.mp4" type="video/mp4" />
+            </video>
+            <div class="caption">Student Activities</div>
+            <p class="desc">
+                Explore more about our vibrant student life and extracurricular programs through this video. Discover how our students engage in a wide range of clubs, sports, and creative projects that foster personal growth, leadership skills, and development beyond the classroom.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Explore</a>
+        </article>
+
+        <div class="social">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank" rel="noopener noreferrer">
+                <img src="ficon.jpg" alt="Facebook" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="xicon.jpg" alt="X (Twitter)" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="iicon.jpg" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/2349066851341" target="_blank" rel="noopener noreferrer">
+                <img src="wicon.jpg" alt="WhatsApp" />
+            </a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank" rel="noopener noreferrer">
+                <img src="yicon.jpg" alt="YouTube" />
+            </a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank" rel="noopener noreferrer">
+                <img src="ticon.jpg" alt="TikTok" />
+            </a>
+        </div>
+
+        <footer>
+            <div class="dev"><img src="developer.jpg" alt="Ayuba Digital Skills"> Developer: Ayuba Digital Skills | Phone: 09066851341</div>
+            <p>© 2025 Brilliant Success Sokoto. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    const backdrop = document.querySelector('.backdrop');
+    
+    // Aiki don kunna da kashe menu
+    function toggleMenu() {
+        if (menuToggle.checked) {
+            navMenu.classList.add('active');
+            backdrop.style.opacity = '1';
+            backdrop.style.pointerEvents = 'auto';
+        } else {
+            navMenu.classList.remove('active');
+            backdrop.style.opacity = '0';
+            backdrop.style.pointerEvents = 'none';
+        }
+    }
+
+    // Aiki don rufe menu idan an danna wani wuri a jikin shafin
+    function closeMenu() {
+        menuToggle.checked = false;
+        toggleMenu();
+    }
+
+    menuToggle.addEventListener('change', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    // Rufe menu idan an danna wani link a cikin menu
+    const menuLinks = navMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+    </script>
+</body>
+</html>

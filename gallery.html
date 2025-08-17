@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Brilliant Footsteps Intnl Sokoto</title>
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f8f8fb;
+            color: #222;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* ---------- Header (from News page) ---------- */
+        header {
+            background: linear-gradient(90deg, #0B3D91, #d32f2f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .hamburger-wrap {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001; /* Ensure hamburger is on top */
+        }
+        #menu-toggle { display: none; }
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        #menu-toggle:checked + label .line1 { transform: translateY(11px) rotate(45deg); }
+        #menu-toggle:checked + label .line2 { opacity: 0; }
+        #menu-toggle:checked + label .line3 { transform: translateY(-11px) rotate(-45deg); }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: #0B3D91;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            padding-top: 80px;
+            z-index: 1000;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+        .nav-menu a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-menu a:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        .nav-menu.active {
+            right: 0;
+        }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Main Content */
+        .block {
+            margin: 34px auto;
+            padding: 0;
+        }
+        .block img, .block video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+        .caption {
+            margin: 8px 0 0 0;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+        }
+        .desc {
+            margin: 8px 0 0 0;
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
+            text-align: center;
+            letter-spacing: .2px;
+        }
+        .btn-apply {
+            display: block;
+            width: fit-content;
+            margin: 14px auto 0 auto;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #d32f2f;
+            transition: transform .25s ease, background .25s ease;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-apply:hover {
+            transform: scale(1.05);
+            background: #FFC107;
+            color: #0B3D91;
+        }
+        .social {
+            margin: 46px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        .social img:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        footer {
+            max-width: 1200px;
+            margin: 18px auto 0 auto;
+            padding: 16px 0 26px 0;
+            border-top: 1px solid #e9e9ee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+        .dev { font-weight: 700; color: #333; display: flex; justify-content: center; align-items: center; }
+        .dev img { vertical-align: middle; margin-right: 10px; width: 40px; height: 40px; border-radius: 50%; }
+        @media (min-width: 700px) {
+            .page {
+                padding: 0 30px;
+            }
+            .block {
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Brilliant Footsteps Int'l Sokoto</h1>
+            <p>Welcome to Our School Gallery</p>
+            <div class="hamburger-wrap">
+                <input type="checkbox" id="menu-toggle" />
+                <label for="menu-toggle" class="hamburger">
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                </label>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="school.html">School</a>
+                <a href="student.html">Student</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="course.html">Course</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="news.html">News</a>
+            </nav>
+            <label for="menu-toggle" class="backdrop" aria-hidden="true"></label>
+        </header>
+
+        <article class="block">
+            <img src="gallery2.jpg" alt="Students participating in a vibrant cultural day celebration" />
+            <div class="caption"> Cultural Day Highlights</div>
+            <p class="desc">
+                A showcase of our students embracing diversity and heritage. From colorful attire to traditional performances, Cultural Day celebrates unity through differences, fostering respect, inclusion, and joy within our school community. Each moment reflects creativity, teamwork, and pride in identity.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery3.jpg" alt="Students working on a science fair project" />
+            <div class="caption"> Science Fair Innovations</div>
+            <p class="desc">
+                Witness curiosity in action as learners design experiments, test ideas, and present findings at our annual Science Fair. These events nurture research skills, problem-solving, and public speaking—preparing students for academic and career challenges ahead.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery4.jpg" alt="Students receiving academic awards on stage" />
+            <div class="caption"> Academic Excellence Awards</div>
+            <p class="desc">
+                Recognizing achievements is part of our culture. From top grades to significant improvement, award ceremonies inspire every student to strive for their best. The applause is more than celebration—it’s a reminder that effort and dedication are always valued here.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery5.jpg" alt="Students participating in a football match" />
+            <div class="caption">— Sports & Team Spirit</div>
+            <p class="desc">
+                Beyond academics, sports teach leadership, discipline, and resilience. From football matches to track events, our sports programs bring students together, promoting healthy competition and lifelong fitness habits.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery6.jpg" alt="Art exhibition showcasing student creativity" />
+            <div class="caption"> Art & Creativity Showcase</div>
+            <p class="desc">
+                Art connects imagination to reality. Our exhibitions highlight painting, sculpture, and digital art created by talented students. Each piece tells a story, builds confidence, and contributes to the cultural heartbeat of our school.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery7.jpg" alt="Students performing on stage during a school play" />
+            <div class="caption"> Performing Arts Night</div>
+            <p class="desc">
+                Drama, music, and dance come alive during our Performing Arts Night. These events nurture self-expression, teamwork, and creativity, giving students the courage to perform confidently in front of audiences.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <video controls poster="cover1.jpg">
+                <source src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="caption"> SCHOOL HIGHLIGHTS</div>
+            <p class="desc">
+                Watch our school in action with this engaging video.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <video controls poster="cover 2.jpg">
+                <source src="video2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="caption">STUDENT ACTIVITIES </div>
+            <p class="desc">
+                Explore more about our student life through this video.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <article class="block">
+            <img src="gallery8.jpg" alt="Students engaged in community service activities" />
+            <div class="caption">Gallery 8 — Community Service & Impact</div>
+            <p class="desc">
+                Service builds character. From cleaning neighborhoods to volunteering at local charities, our students learn that making a difference starts with small, consistent actions that positively impact others’ lives.
+            </p>
+            <a href="https://wa.me/2349066851341" class="btn-apply">Apply Now</a>
+        </article>
+
+        <div class="social">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank" rel="noopener noreferrer">
+                <img src="ficon.jpg" alt="Facebook" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="xicon.jpg" alt="X (Twitter)" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="iicon.jpg" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/2349066851341" target="_blank" rel="noopener noreferrer">
+                <img src="wicon.jpg" alt="WhatsApp" />
+            </a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank" rel="noopener noreferrer">
+                <img src="yicon.jpg" alt="YouTube" />
+            </a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank" rel="noopener noreferrer">
+                <img src="ticon.jpg" alt="TikTok" />
+            </a>
+        </div>
+
+        <footer>
+            <div class="dev"><img src="developer.jpg" alt="Ayuba Digital Skills"> Developer: Ayuba Digital Skills | Phone: 09066851341</div>
+            <p>© 2025 Brilliant Success Sokoto. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    const backdrop = document.querySelector('.backdrop');
+    
+    // Aiki don kunna da kashe menu
+    function toggleMenu() {
+        if (menuToggle.checked) {
+            navMenu.classList.add('active');
+            backdrop.style.opacity = '1';
+            backdrop.style.pointerEvents = 'auto';
+        } else {
+            navMenu.classList.remove('active');
+            backdrop.style.opacity = '0';
+            backdrop.style.pointerEvents = 'none';
+        }
+    }
+
+    // Aiki don rufe menu idan an danna wani wuri a jikin shafin
+    function closeMenu() {
+        menuToggle.checked = false;
+        toggleMenu();
+    }
+
+    menuToggle.addEventListener('change', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    // Rufe menu idan an danna wani link a cikin menu
+    const menuLinks = navMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+
+        
+            </script>
+</body>
+</html>

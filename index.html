@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Brilliant Footsteps Intnl Sokoto</title>
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: #f8f8fb;
+            color: #222;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* ---------- Header (from News page) ---------- */
+        header {
+            background: linear-gradient(90deg, #0B3D91, #d32f2f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        header .main-logo {
+            max-height: 100px;
+            width: auto;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+        header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .hamburger-wrap {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+        }
+        #menu-toggle { display: none; }
+        .hamburger {
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        #menu-toggle:checked + label .line1 { transform: translateY(11px) rotate(45deg); }
+        #menu-toggle:checked + label .line2 { opacity: 0; }
+        #menu-toggle:checked + label .line3 { transform: translateY(-11px) rotate(-45deg); }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100%;
+            background: #0B3D91;
+            color: white;
+            transition: right 0.3s ease-in-out;
+            padding-top: 80px;
+            z-index: 1000;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+        .nav-menu a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-menu a:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        .nav-menu.active {
+            right: 0;
+        }
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .backdrop {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Main Content */
+        .block-section {
+            display: grid;
+            gap: 20px;
+            padding: 20px 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .block {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .block img, .block video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: #ddd;
+        }
+        .caption {
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            color: #0B3D91;
+            text-shadow: 1px 1px 2px rgba(11, 61, 145, 0.2);
+            margin: 15px 0 0 0;
+        }
+        .desc {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #444;
+            padding: 10px 15px;
+            letter-spacing: .2px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-apply {
+            display: inline-block;
+            width: fit-content;
+            margin: 0 auto 20px auto;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: #d32f2f;
+            transition: transform .25s ease, background .25s ease;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-apply:hover {
+            transform: scale(1.05);
+            background: #FFC107;
+            color: #0B3D91;
+        }
+        .video-section {
+            margin-top: 40px;
+        }
+        .fantami-img {
+            max-width: 250px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.15);
+        }
+        .social {
+            margin: 46px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        .social img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        .social img:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        footer {
+            max-width: 1200px;
+            margin: 18px auto 0 auto;
+            padding: 16px 0 26px 0;
+            border-top: 1px solid #e9e9ee;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+        .dev { font-weight: 700; color: #333; display: flex; justify-content: center; align-items: center; }
+        .dev img { vertical-align: middle; margin-right: 10px; width: 40px; height: 40px; border-radius: 50%; }
+        /* Form Horizontal Styling */
+        .form-horizontal {
+            width: 100%;
+            padding: 0 15px;
+        }
+        .form-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .form-container input,
+        .form-container textarea,
+        .form-container button {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .form-container textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-container button {
+            padding: 12px;
+            min-width: 120px;
+        }
+        @media (max-width: 768px) {
+            .page {
+                padding: 0 30px;
+            }
+            .block {
+                margin: 0;
+            }
+            .form-container {
+                flex-direction: column;
+            }
+            .form-container input,
+            .form-container textarea,
+            .form-container button {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <img src="Logo.jpg" alt="Brilliant Footsteps Logo" class="main-logo">
+            <h1>Brilliant Footsteps Int'l Sokoto</h1>
+            <p>Committed to nurturing future leaders with academic excellence, moral integrity, and community values.</p>
+            <div class="hamburger-wrap">
+                <input type="checkbox" id="menu-toggle" />
+                <label for="menu-toggle" class="hamburger">
+                    <span class="line1"></span>
+                    <span class="line2"></span>
+                    <span class="line3"></span>
+                </label>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="school.html">School</a>
+                <a href="student.html">Student</a>
+                <a href="teachers.html">Teachers</a>
+                <a href="course.html">Course</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+                <a href="news.html">News</a>
+            </nav>
+            <label for="menu-toggle" class="backdrop" aria-hidden="true"></label>
+        </header>
+
+        <section class="block-section">
+            <div class="block">
+                <a href="about.html">
+                    <img src="about.jpg" alt="About Banner" />
+                </a>
+                <div class="caption">About Us</div>
+                <p class="desc">
+                    Discover our story and unwavering commitment to nurturing future leaders. Learn more about our vision, mission, and the legacy of Brilliant Footsteps International in shaping well-rounded individuals with academic excellence, moral integrity, and strong community values.
+                </p>
+                <a href="about.html" class="btn-apply">Learn More</a>
+            </div>
+
+            <div class="block">
+                <a href="school.html">
+                    <img src="School1.jpg" alt="School Banner" />
+                </a>
+                <div class="caption">School</div>
+                <p class="desc">
+                    Step into our world of learning and exploration. Explore our modern campus facilities, from state-of-the-art classrooms to well-equipped labs and libraries. We provide a safe, supportive, and stimulating environment designed to foster curiosity and academic growth in every student.
+                </p>
+                <a href="school.html" class="btn-apply">Explore Campus</a>
+            </div>
+
+            <div class="block">
+                <a href="student.html">
+                    <img src="Student1.jpg" alt="Student Banner" />
+                </a>
+                <div class="caption">Student</div>
+                <p class="desc">
+                    Join our vibrant student community where every child is encouraged to thrive. Meet our diverse and talented students, and discover a wide range of extracurricular activities, clubs, and programs that offer opportunities for personal development, leadership, and friendships that last a lifetime.
+                </p>
+                <a href="student.html" class="btn-apply">Meet Students</a>
+            </div>
+
+            <div class="block">
+                <a href="news.html">
+                    <img src="News1.jpg" alt="News Banner" />
+                </a>
+                <div class="caption">News</div>
+                <p class="desc">
+                    Stay connected and informed with the latest happenings at our school. Read about recent events, student achievements, important announcements, and special programs. Our news section keeps you up-to-date with everything that makes our school a dynamic place to learn and grow.
+                </p>
+                <a href="news.html" class="btn-apply">View News</a>
+            </div>
+
+            <div class="block">
+                <a href="contact.html">
+                    <img src="Contact1.jpg" alt="Contact Banner" />
+                </a>
+                <div class="caption">Contact</div>
+                <p class="desc">
+                    We are always here to help. Get in touch with our friendly and professional team for admissions inquiries, questions about our curriculum, or any other support you may need. We look forward to hearing from you and welcoming you to the Brilliant Footsteps family.
+                </p>
+                <a href="contact.html" class="btn-apply">Contact Us</a>
+            </div>
+
+            <div class="block">
+                <a href="course.html">
+                    <img src="Course1.jpg" alt="Course Banner" />
+                </a>
+                <div class="caption">Course</div>
+                <p class="desc">
+                    Explore our comprehensive and diverse range of courses designed to prepare students for success in a rapidly changing world. Our curriculum is tailored to meet individual needs and career goals, offering a solid foundation in both core subjects and specialized fields.
+                </p>
+                <a href="course.html" class="btn-apply">View Courses</a>
+            </div>
+
+            <div class="block">
+                <a href="gallery.html">
+                    <img src="Gallery1.jpg" alt="Gallery Banner" />
+                </a>
+                <div class="caption">Gallery</div>
+                <p class="desc">
+                    Take a visual tour of our school through our gallery. View captivating photos and highlights from memorable school events, classroom activities, sports competitions, and student projects that showcase the creative and energetic spirit of our community.
+                </p>
+                <a href="gallery.html" class="btn-apply">View Gallery</a>
+            </div>
+
+            <div class="block">
+                <a href="https://wa.me/2349066851341">
+                    <img src="online1.jpg" alt="Online Course Banner" />
+                </a>
+                <div class="caption">BUY OUR ONLINE COURSE</div>
+                <p class="desc">
+                    Unlock your potential and expand your knowledge from anywhere with our flexible online courses. Designed for independent learners, these courses are led by expert instructors and offer a unique opportunity to gain new skills on your own schedule.
+                </p>
+                <a href="online course.html" class="btn-apply">哉 Course</a>
+            </div>
+            
+            <div class="block">
+                <a href="https://wa.me/2349066851341">
+                    <img src="donation.jpg" alt="Donation Banner" />
+                </a>
+                <div class="caption">Donation</div>
+                <p class="desc">
+                    Your support helps us build a brighter future for our students. Support Brilliant Footsteps International Sokoto by making a donation. Every contribution, big or small, helps us provide better educational resources, improve our facilities, and create more opportunities for our learners.
+                </p>
+                <a href="donation.html" class="btn-apply">Donate Now</a>
+            </div>
+
+            <div class="block">
+                <div class="caption">Fill the Application Form</div>
+                <div class="desc">
+                    <p style="text-align: center; margin-bottom: 15px;">
+                        Fill out the application to send us a message, and we will contact you soon.
+                    </p>
+                    <form id="whatsappForm" class="form-horizontal">
+                        <div class="form-container">
+                            <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+                            <input type="email" id="emailAddress" name="emailAddress" placeholder="Email Address" required>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" required>
+                            <textarea id="messageText" name="messageText" placeholder="Your Message" rows="4" required></textarea>
+                            <button type="submit" class="btn-apply">Send WhatsApp Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <article class="block">
+                <video controls poster="cover1.jpg">
+                    <source src="Video1.mp4" type="video/mp4" />
+                </video>
+                <div class="caption">School Highlights</div>
+                <p class="desc">
+                    Watch our engaging video to see our school in action. This video highlights our students' academic successes, vibrant extracurricular activities, and the inspiring community spirit that makes Brilliant Footsteps International a unique place to learn and grow.
+                </p>
+                <a href="https://wa.me/2349066851341" class="btn-apply">Enroll Now</a>
+            </article>
+
+            <article class="block">
+                <img src="fantami.jpg" alt="Fantami Image" class="fantami-img" />
+                <video controls poster="cover2.jpg">
+                    <source src="Video2.mp4" type="video/mp4" />
+                </video>
+                <div class="caption">Student Activities</div>
+                <p class="desc">
+                    Explore more about our vibrant student life and extracurricular programs through this video. Discover how our students engage in a wide range of clubs, sports, and creative projects that foster personal growth, leadership skills, and development beyond the classroom.
+                </p>
+                <a href="https://wa.me/2349066851341" class="btn-apply">Enroll Now</a>
+            </article>
+        </section>
+
+        <div class="social">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank" rel="noopener noreferrer">
+                <img src="ficon.jpg" alt="Facebook" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="xicon.jpg" alt="X (Twitter)" />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                <img src="iicon.jpg" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/2349066851341" target="_blank" rel="noopener noreferrer">
+                <img src="wicon.jpg" alt="WhatsApp" />
+            </a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank" rel="noopener noreferrer">
+                <img src="yicon.jpg" alt="YouTube" />
+            </a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank" rel="noopener noreferrer">
+                <img src="ticon.jpg" alt="TikTok" />
+            </a>
+        </div>
+
+        <footer>
+            <div class="dev"><img src="developer.jpg" alt="Ayuba Digital Skills"> Developer: Ayuba Digital Skills | Phone: 09066851341</div>
+            <p>© 2025 Brilliant Success Sokoto. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            const backdrop = document.querySelector('.backdrop');
+            const whatsappForm = document.getElementById('whatsappForm');
+
+            // Toggle menu functionality
+            function toggleMenu() {
+                if (menuToggle.checked) {
+                    navMenu.classList.add('active');
+                    backdrop.style.opacity = '1';
+                    backdrop.style.pointerEvents = 'auto';
+                } else {
+                    navMenu.classList.remove('active');
+                    backdrop.style.opacity = '0';
+                    backdrop.style.pointerEvents = 'none';
+                }
+            }
+
+            // Close menu when clicking outside
+            function closeMenu() {
+                menuToggle.checked = false;
+                toggleMenu();
+            }
+
+            menuToggle.addEventListener('change', toggleMenu);
+            backdrop.addEventListener('click', closeMenu);
+
+            // Close menu when a menu link is clicked
+            const menuLinks = navMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // WhatsApp form submission
+            if (whatsappForm) {
+                whatsappForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    const fullName = document.getElementById('fullName').value.trim();
+                    const emailAddress = document.getElementById('emailAddress').value.trim();
+                    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+                    const messageText = document.getElementById('messageText').value.trim();
+
+                    // Basic validation
+                    if (!fullName || !emailAddress || !phoneNumber || !messageText) {
+                        alert('Please fill in all fields.');
+                        return;
+                    }
+
+                    const whatsappNumber = '2349066851341';
+                    const message = `Sako Daga Yanar Gizo:\n\nSuna: ${fullName}\nEmail: ${emailAddress}\nLambar Waya: ${phoneNumber}\nSako:\n${messageText}`;
+
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                    window.open(whatsappUrl, '_blank');
+
+                    // Reset form after submission
+                    whatsappForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
